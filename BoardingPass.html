@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Boarding Pass</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="boarding.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <header class="sidebar">
+            <div class="logo">
+                <h2>SkyPort</h2>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="PassengerDB.html" class="menu-item">Dashboard</a>
+                <a href="ViewFlights.html" class="menu-item">View Flights</a>
+                <a href="SearchFlights.html" class="menu-item">Search Flights</a>
+                <a href="ReserveSeat.html" class="menu-item">Reserve a Seat</a>
+                <a href="BoardingPass.html" class="menu-item active">Boarding Pass</a>
+            </nav>
+        </header>
+
+        <main class="main-content">
+
+            <div class="header">
+                <div>
+                    <h1>My Boarding Pass</h1>
+                    <p>View and print your boarding pass.</p>
+                </div>
+            </div>
+
+            <section class="welcome" id="passWelcome" style="display: none;">   <!-- ★ CHANGED: added id, hidden until the booking arrives -->
+                <div>
+                    <h2>Your Boarding Pass</h2>
+                    <p>Your flight details are ready. Have a safe journey!</p>
+                </div>
+
+                <span class="status-badge" data-field="status">Confirmed</span>
+            </section>
+
+            <!-- Boarding pass details -->
+            <section class="pass-section" id="passSection" style="display: none;">   <!-- ★ CHANGED: added id, hidden until the booking arrives -->
+
+                <div class="section-header">
+                    <div>
+                        <h2>Boarding Pass Details</h2>
+                        <p>Please check your flight information carefully.</p>
+                    </div>
+
+                    <button class="print-btn" type="button" onclick="window.print()">Print Boarding Pass</button>
+                </div>
+
+                <div class="boarding-card" id="boardingCard">
+
+                    <div class="card-top">
+                        <div class="airline-logo">✈ SKYPORT AIRLINES</div>
+                        <span>BOARDING PASS</span>
+                    </div>
+
+                    <div class="passenger-info">
+                        <div>
+                            <small>PASSENGER NAME</small>
+                            <h2 data-field="passengerName">Hams Yasser</h2>
+                        </div>
+
+                        <div>
+                            <small>BOOKING REFERENCE</small>
+                            <h3 data-field="bookingRef">AB12345</h3>
+                        </div>
+                    </div>
+
+                    <div class="flight-route">
+                        <div class="airport">
+                            <h1 data-field="fromCode">CAI</h1>
+                            <p data-field="fromCity">Cairo</p>
+                        </div>
+
+                        <div class="flight-line">
+                            <span>✈</span>
+                            <div></div>
+                            <small>DIRECT FLIGHT</small>
+                        </div>
+
+                        <div class="airport">
+                            <h1 data-field="toCode">DXB</h1>
+                            <p data-field="toCity">Dubai</p>
+                        </div>
+                    </div>
+
+                    <!-- Flight details (same values as the flights table: MS205, 11:45 AM, Gate A2) -->
+                    <div class="flight-details">
+                        <div>
+                            <small>FLIGHT</small>
+                            <h3 data-field="flightNumber">MS205</h3>
+                        </div>
+
+                        <div>
+                            <small>DATE</small>
+                            <h3 data-field="date">15 NOV 2026</h3>
+                        </div>
+
+                        <div>
+                            <small>BOARDING TIME</small>
+                            <h3 data-field="boardingTime">11:45 AM</h3>
+                        </div>
+
+                        <div>
+                            <small>GATE</small>
+                            <h3 data-field="gate">Gate A2</h3>
+                        </div>
+
+                        <div>
+                            <small>SEAT</small>
+                            <h3 data-field="seat">14A</h3>
+                        </div>
+
+                        <div>
+                            <small>CLASS</small>
+                            <h3 data-field="travelClass">Economy</h3>
+                        </div>
+                    </div>
+
+                    <div class="card-bottom">
+                        <div>
+                            <small>BOARDING STATUS</small>
+                            <span class="boarding-status" data-field="boardingStatus">CONFIRMED</span>
+                        </div>
+
+                        <div class="barcode">
+                            <div class="barcode-lines"></div>
+                            <small data-field="barcodeText">AB12345 - MS205</small>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- ★ NEW: shown instead of the pass when the passenger has no booking -->
+            <section class="no-pass" id="noPass" style="display: none;">
+                <h2>No Boarding Pass Yet</h2>
+                <p>You don't have a booking yet, so there is no boarding pass to show.</p>
+                <a href="ReserveSeat.html">Reserve a Seat</a>
+            </section>
+
+            <footer>
+                © 2026 SkyPort. All rights reserved.
+            </footer>
+
+        </main>
+    </div>
+
+    <script>
+        // Fills the boarding pass from an object.
+        // Later, the reservation data (from Salma's page / the backend) can be passed here.
+        // Example:
+        // fillBoardingPass({ passengerName: "Hams Yasser", bookingRef: "AB12345", flightNumber: "MS205" });
+        function fillBoardingPass(data) {
+            Object.keys(data).forEach(function (key) {
+                var elements = document.querySelectorAll('[data-field="' + key + '"]');
+                elements.forEach(function (element) {
+                    element.textContent = data[key];
+                });
+            });
+
+            // Keep the barcode text in sync with the booking reference and flight number
+            var ref = data.bookingRef || document.querySelector('[data-field="bookingRef"]').textContent;
+            var flight = data.flightNumber || document.querySelector('[data-field="flightNumber"]').textContent;
+            document.querySelector('[data-field="barcodeText"]').textContent = ref + " - " + flight;
+        }
+    </script>
+
+<script src="flights-data.js"></script>   <!-- ★ NEW -->
+<script src="passenger-data.js"></script>   <!-- ★ NEW -->
+<script src="BoardingPass.js"></script>   <!-- ★ NEW (after the fillBoardingPass function above) -->
+</body>
+</html>

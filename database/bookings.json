@@ -1,0 +1,29 @@
+[
+    {
+        "id": 1,
+        "bookingRef": "SK00001",
+        "userId": 2,
+        "flightId": 11,
+        "seat": "1A",
+        "seatClass": "Economy",
+        "status": "Confirmed"
+    },
+    {
+        "id": 2,
+        "bookingRef": "SK00002",
+        "userId": 3,
+        "flightId": 2,
+        "seat": "2B",
+        "seatClass": "Business",
+        "status": "Confirmed"
+    },
+    {
+        "id": 3,
+        "bookingRef": "SK00003",
+        "userId": 4,
+        "flightId": 11,
+        "seat": "1B",
+        "seatClass": "Economy",
+        "status": "Confirmed"
+    }
+]

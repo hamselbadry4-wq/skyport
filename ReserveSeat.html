@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reserve Seat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="ReserveSeat.css"/>
+</head>
+
+<body>
+
+    <header class="sidebar">
+<!--dashboard and navigation -->
+        <div class="logo">
+            <h1>SkyPort</h1>
+        </div>
+
+        <nav>
+            <a href="PassengerDB.html">Dashboard</a>
+            <a href="ViewFlights.html">View Flights</a>
+            <a href="SearchFlights.html">Search Flights</a>
+            <a href="ReserveSeat.html" class="active">Reserve a Seat</a>
+            <a href="BoardingPass.html">Boarding Pass</a>
+        </nav>
+
+    </header>
+
+    <main class="main-content">
+
+    <div class="welcome">
+    <h2>Reserve a Seat</h2>
+    <p>Choose your flight and reserve your preferred seat.</p>
+    </div>
+
+    <div class="reservation-box">
+
+    <h3>Passenger Information</h3>
+
+    <div class="reservation-fields">
+
+    <div>
+    <label>Passenger Name</label>
+    <input type="text" id="passengerName" placeholder="Loading your name..." readonly>   <!-- ★ CHANGED: filled from your account, cannot be edited -->
+    </div>
+
+    <div>
+    <label>Flight Number</label>
+    <select id="flightNumber">
+    <option value="">Select a flight</option>
+    <!-- ★ REMOVED: the 5 flights written by hand. ReserveSeat.js adds the flights of the database here -->
+    </select>
+    </div>
+
+    <div>
+    <label>Seat Class</label>
+    <select id="seatClass">
+    <option value="">Select seat class</option>
+    <option>Economy</option>
+    <option>Business</option>
+    <option>First Class</option>
+    </select>
+    </div>
+
+    <div>
+    <label>Seat Number</label>
+    <select id="seatNumber">
+    <option value="">Select a seat</option>
+    <option>1A</option>
+    <option>1B</option>
+    <option>2A</option>
+    <option>2B</option>
+    <option>3A</option>
+    <option>3B</option>
+    </select>
+    </div>
+
+    </div>
+
+    <button type="button" id="confirmBtn">Confirm Reservation</button>
+    <p id="reservationMessage"></p>
+
+    </div>
+
+    </main>
+
+    <script src="flights-data.js"></script>   <!-- ★ NEW -->
+<script src="passenger-data.js"></script>   <!-- ★ NEW -->
+<script src="ReserveSeat.js"></script>
+
+</body>
+</html>

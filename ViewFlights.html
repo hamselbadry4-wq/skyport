@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Flights</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="ViewFlights.css"/>
+</head>
+<body>
+   
+    <header class="sidebar">
+    <div class="logo"> <!--logo and name-->
+<h1>SkyPort</h1>
+</div>
+   <nav> <!--navigation bar and options-->
+    <a href="PassengerDB.html" >Dashboard</a>
+    <a href="ViewFlights.html" class="active">View Flights</a>
+    <a href="SearchFlights.html">Search Flights</a>
+    <a href="ReserveSeat.html">Reserve a Seat</a>
+    <a href="BoardingPass.html">Boarding Pass</a>
+    </nav>
+</header>
+
+<main class="main-content">
+
+<div class="welcome">
+    <h2>Available Flights</h2>
+    <p>Explore all available flights and their schedules.</p>
+</div>
+
+<!--Table of flights-->
+
+
+<div class="table-container">
+    <table class="flights-table">
+        <thead>
+            <tr>
+                <th>Flight Number</th>
+                <th>From</th>
+                <th>To</th>
+                <th>Date</th>
+                <th>Departure</th>
+                <th>Arrival</th>
+                <th>Gate</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody id="flightsBody">   <!-- ★ CHANGED: added id. The rows come from the database (ViewFlights.js) -->
+            <!-- ★ REMOVED: the 5 flight rows written by hand (SP102 ... SP520) -->
+        </tbody>
+    </table>
+</div>
+
+</main>
+ 
+<script src="flights-data.js"></script>   <!-- ★ NEW -->
+<script src="passenger-data.js"></script>   <!-- ★ NEW -->
+<script src="ViewFlights.js"></script>   <!-- ★ NEW -->
+</body>
+</html>

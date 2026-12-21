@@ -1,0 +1,18 @@
+Skyport database setup
+======================
+
+1. Start MySQL in XAMPP (or another local MySQL server).
+2. Import database/schema.sql in phpMyAdmin.
+3. Copy the project folder into your server's web folder (for XAMPP, htdocs).
+   Open it through Apache/PHP and visit:
+   http://localhost/web_project/php/setup_database.php
+4. When setup succeeds, remove php/setup_database.php.
+   Existing flights, users and bookings are copied into MySQL. Passwords
+   are hashed in MySQL; the JSON files remain as migration backups.
+
+Default local settings in php/db.php: host 127.0.0.1, database skyport,
+user root, empty password. Set SKYPORT_DB_HOST, SKYPORT_DB_NAME,
+SKYPORT_DB_USER and SKYPORT_DB_PASS to use different settings.
+
+Sample accounts: manager@skyport.com / 1234
+                 ahmed@example.com / Ahmed123

@@ -1,0 +1,487 @@
+/* ==========================================================
+   boarding.css - Boarding Pass page
+   Same style as the Reserve page (passenger pages):
+   navy sidebar, #1D4568 hover, #8ACDFF active text,
+   Plus Jakarta Sans, white boxes with 12px corners.
+   ========================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #F1F6FC;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ---------- Sidebar (same as Reserve) ---------- */
+.sidebar {
+    width: 250px;
+    min-height: 100vh;
+    background-color: #102F4D;
+    padding: 25px;
+    flex-shrink: 0;
+}
+
+.logo h1,
+.logo h2 {
+    color: #F1F6FC;
+    margin-bottom: 40px;
+}
+
+nav,
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+nav a,
+.menu-item {
+    text-decoration: none;
+    color: white;
+    padding: 12px 15px;
+    border-radius: 8px;
+}
+
+nav a:hover,
+.menu-item:hover {
+    color: #8ACDFF;
+    background-color: #1D4568;
+}
+
+nav a.active,
+.menu-item.active {
+    background-color: #1D4568;
+    color: #8ACDFF;
+}
+
+/* ---------- Main content (same as Reserve) ---------- */
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 40px;
+}
+
+.header {
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    color: #102F4D;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.header p {
+    color: #64748B;
+    font-size: 16px;
+}
+
+/* White boxes (same as .reservation-box) */
+.welcome,
+.pass-section {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-top: 25px;
+}
+
+.welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.welcome h2 {
+    color: #102F4D;
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.welcome p {
+    color: #64748B;
+    font-size: 16px;
+}
+
+.status-badge {
+    background-color: #e5f6ee;
+    color: #22a06b;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.section-header h2 {
+    color: #102F4D;
+    font-size: 22px;
+}
+
+.section-header p {
+    color: #64748B;
+    font-size: 14px;
+    margin-top: 6px;
+}
+
+/* Button (same as .reservation-box button) */
+.print-btn {
+    background-color: #102F4D;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.print-btn:hover {
+    background-color: #1D4568;
+}
+
+/* ---------- The boarding pass card ---------- */
+.boarding-card {
+    max-width: 850px;
+    margin: 0 auto;
+    border: 1px solid #DCE6F0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: white;
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 22px 30px;
+    background-color: #102F4D;
+    color: white;
+}
+
+.airline-logo {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.card-top span {
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.passenger-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 28px 30px;
+    border-bottom: 1px dashed #DCE6F0;
+}
+
+.passenger-info small,
+.flight-details small,
+.card-bottom small {
+    display: block;
+    color: #64748B;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.passenger-info h2 {
+    color: #102F4D;
+    font-size: 22px;
+    margin-top: 8px;
+}
+
+.passenger-info h3 {
+    color: #2878c8;
+    font-size: 20px;
+    margin-top: 8px;
+}
+
+.flight-route {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 12px;
+    padding: 32px 24px;
+}
+
+.airport {
+    text-align: center;
+}
+
+.airport h1 {
+    color: #102F4D;
+    font-size: 42px;
+}
+
+.airport p {
+    color: #64748B;
+    margin-top: 6px;
+}
+
+.flight-line {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 35%;
+}
+
+.flight-line span {
+    color: #2878c8;
+    font-size: 25px;
+}
+
+.flight-line div {
+    width: 100%;
+    border-top: 2px dashed #2878c8;
+}
+
+.flight-line small {
+    color: #64748B;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.flight-details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    padding: 25px 30px;
+    background-color: #f7f9fc;
+}
+
+.flight-details h3 {
+    color: #102F4D;
+    font-size: 16px;
+    margin-top: 8px;
+}
+
+.card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 25px 30px;
+}
+
+.card-bottom > div:first-child {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.boarding-status {
+    width: fit-content;
+    background-color: #e5f6ee;
+    color: #22a06b;
+    padding: 8px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.barcode {
+    text-align: center;
+}
+
+.barcode-lines {
+    width: 160px;
+    height: 45px;
+    background: repeating-linear-gradient(
+        90deg,
+        #102F4D 0px,
+        #102F4D 2px,
+        white 2px,
+        white 4px,
+        #102F4D 4px,
+        #102F4D 5px,
+        white 5px,
+        white 8px
+    );
+}
+
+.barcode small {
+    margin-top: 7px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #64748B;
+    font-size: 12px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+
+    .sidebar {
+        width: 200px;
+        padding: 15px;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+
+    .flight-details {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* On phones the sidebar moves to the top so the pass has room */
+@media (max-width: 600px) {
+
+    .dashboard {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+    }
+
+    .logo h1,
+    .logo h2 {
+        margin-bottom: 15px;
+    }
+
+    nav,
+    .sidebar-menu {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .welcome,
+    .section-header,
+    .card-top,
+    .card-bottom {
+        flex-wrap: wrap;
+    }
+
+    .welcome,
+    .pass-section {
+        padding: 18px;
+    }
+
+    .card-top,
+    .passenger-info,
+    .card-bottom {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .passenger-info {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .flight-route {
+        padding: 24px 12px;
+    }
+
+    .airport h1 {
+        font-size: 30px;
+    }
+
+    .flight-line {
+        width: 25%;
+    }
+
+    .flight-line small {
+        display: none;
+    }
+
+    .flight-details {
+        padding: 20px;
+    }
+}
+
+/* ---------- Printing: only the boarding pass is printed ---------- */
+@page {
+    margin: 15mm;
+}
+
+@media print {
+
+    body {
+        background: white;
+    }
+
+    .sidebar,
+    .header,
+    .welcome,
+    .section-header,
+    footer {
+        display: none;
+    }
+
+    .dashboard {
+        display: block;
+    }
+
+    .main-content {
+        padding: 0;
+    }
+
+    .pass-section {
+        margin: 0;
+        padding: 0;
+        border-radius: 0;
+    }
+
+    .boarding-card {
+        max-width: 100%;
+        border: 1px solid #999;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .card-top,
+    .flight-details,
+    .boarding-status,
+    .barcode-lines {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
+
+
+/* ★ NEW: the message shown when the passenger has no booking */
+.no-pass {
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.no-pass h2 {
+    color: var(--navy);
+    margin-bottom: 10px;
+}
+
+.no-pass p {
+    color: var(--gray);
+    margin-bottom: 15px;
+}

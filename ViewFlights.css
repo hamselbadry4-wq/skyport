@@ -1,0 +1,164 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background-color:#F1F6FC ;
+    display: flex;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+
+}
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    background-color: #102F4D;
+    padding: 25px;
+}
+
+.logo h1{
+ color: #F1F6FC;
+ margin-bottom: 40px;
+}
+nav{
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+nav a{
+text-decoration: none;
+color: white;
+padding: 12px 15px;
+ border-radius: 8px;
+}
+nav a:hover{
+    color: #8ACDFF;
+    background-color: #1D4568;
+}
+nav a.active {
+    background-color: #1D4568;
+    color: #8ACDFF;
+}
+.main-content {
+ flex: 1;
+padding: 40px;
+}
+
+.welcome {
+    margin-bottom: 30px;
+}
+
+.welcome h2 {
+    color: #102F4D;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    color: #64748B;
+    font-size: 16px;
+}
+.flights-table {
+    width: 100%;
+    background-color: white;
+    border-collapse: collapse;
+    margin-top: 25px;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.flights-table th {
+    background-color: #102F4D;
+    color: white;
+    padding: 18px 12px;
+    text-align: left;
+}
+
+.flights-table td {
+    padding: 18px 12px;
+    color: #475569;
+    border-bottom: 1px solid #DCE6F0;
+}
+.flights-table tr:hover {
+    background-color: #EAF4FC;
+}
+
+
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.flights-table {
+    min-width: 800px;
+}
+
+.on-time {
+    color: #16803C;
+    background-color: #DCFCE7;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.delayed {
+    color: #B45309;
+    background-color: #FEF3C7;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+@media (max-width: 768px) {
+
+.sidebar {
+ width: 200px;
+padding: 15px;
+}
+
+.main-content {
+padding: 20px;
+}
+
+.flight-details {
+grid-template-columns: repeat(2, 1fr);
+}
+
+.access-cards {
+grid-template-columns: 1fr;
+}
+}
+
+
+/* ★ NEW: colours for the other flight statuses (On Time and Delayed already existed) */
+.status-boarding {
+    color: #1D4ED8;
+    background-color: #DBEAFE;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.status-cancelled {
+    color: #B91C1C;
+    background-color: #FEE2E2;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.status-departed {
+    color: #475569;
+    background-color: #E2E8F0;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}

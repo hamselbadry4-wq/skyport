@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Flights | Airport Booking System</title>
+
+  <!-- Font (needs internet; the page still works without it) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Shared styles (../ means "go up one folder"), then manager styles -->
+  <link rel="stylesheet" href="auth.css">
+  <link rel="stylesheet" href="manager.css">
+</head>
+
+<body>
+  <div class="manager-layout">
+
+    <!-- ===== SIDEBAR (same on every manager page) ===== -->
+    <nav class="sidebar">
+      <div class="sidebar-brand">
+        <svg viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true">
+          <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+        </svg>
+        <span>SkyPort</span>
+      </div>
+
+      <a href="manager-dashboard.html">Dashboard</a>
+      <a href="manage-flights.html" class="active">Manage Flights</a>
+      <a href="gates.html">Gates &amp; Baggage</a>
+      <a href="login.html">Logout</a>
+    </nav>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="content">
+
+      <div class="page-header">
+        <h1>Manage Flights</h1>
+        <p>Add a new flight, or edit and delete existing ones.</p>
+      </div>
+
+      <!-- ★ NEW: success / error message box (manage-flights.js shows it for 4 seconds) -->
+      <div id="message" class="alert" style="display: none;"></div>
+
+      <!-- ========== ADD / EDIT FLIGHT FORM ==========
+           The same form is used for adding and for editing.
+           When you click Edit in the table, this form is filled
+           with that flight's information by manage-flights.js. -->   <!-- ★ CHANGED: comment text -->
+      <section class="card">
+        <h2 id="form-title">Add New Flight</h2>   <!-- ★ CHANGED: added id, text was "Add / Edit Flight" -->
+
+        <form id="flight-form" novalidate>   <!-- ★ CHANGED: was <form action="manage-flights.html">, added id and novalidate -->
+          <div class="form-grid">
+
+            <div class="form-group">
+              <label for="flight-number">Flight number</label>
+              <input type="text" id="flight-number" name="flightNumber" placeholder="SP102" required>   <!-- ★ CHANGED: added name, placeholder was FL101 -->
+              <small id="flight-number-error" class="field-error"></small>   <!-- ★ NEW -->
+            </div>
+
+            <div class="form-group">
+              <label for="airplane">Airplane</label>
+              <select id="airplane" name="airplane" required>   <!-- ★ CHANGED: added name -->
+                <option value="">Select an airplane</option>
+                <option>Boeing 737</option>
+                <option>Airbus A320</option>
+                <option>Boeing 777</option>
+              </select>
+              <small id="airplane-error" class="field-error"></small>   <!-- ★ NEW -->
+            </div>
+
+            <div class="form-group">
+              <label for="from">Departure airport</label>
+              <input type="text" id="from" name="from" placeholder="Cairo" required>   <!-- ★ CHANGED: added name -->
+              <small id="from-error" class="field-error"></small>   <!-- ★ NEW -->
+            </div>
+
+            <div class="form-group">
+              <label for="to">Destination airport</label>
+              <input type="text" id="to" name="to" placeholder="Dubai" required>   <!-- ★ CHANGED: added name -->
+              <small id="to-error" class="field-error"></small>   <!-- ★ NEW -->
+            </div>
+
+            <div class="form-group">
+              <label for="dep-date">Departure date</label>
+              <input type="date" id="dep-date" name="depDate" required>   <!-- ★ CHANGED: added name -->
+              <small id="dep-date-error" class="field-error"></small>   <!-- ★ NEW -->
+            </div>
+
+            <div class="form-group">
+              <label for="dep-time">Departure time</label>
+              <input type="time" id="dep-time" name="depTime" required>   <!-- ★ CHANGED: added name -->
+              <small id="dep-time-error" class="field-error"></small>   <!-- ★ NEW -->
+            </div>
+
+            <div class="form-group">
+              <label for="arr-date">Arrival date</label>
+              <input type="date" id="arr-date" name="arrDate" required>   <!-- ★ CHANGED: added name -->
+              <small id="arr-date-error" class="field-error"></small>   <!-- ★ NEW -->
+            </div>
+
+            <div class="form-group">
+              <label for="arr-time">Arrival time</label>
+              <input type="time" id="arr-time" name="arrTime" required>   <!-- ★ CHANGED: added name -->
+              <small id="arr-time-error" class="field-error"></small>   <!-- ★ NEW -->
+            </div>
+
+            <div class="form-group">
+              <label for="status">Flight status</label>
+              <select id="status" name="status" required>   <!-- ★ CHANGED: added name -->
+                <option>Scheduled</option>
+                <option>Boarding</option>
+                <option>Delayed</option>   <!-- ★ NEW: Delayed status -->
+                <option>Departed</option>
+                <option>Arrived</option>
+                <option>Cancelled</option>
+              </select>
+              <small id="status-error" class="field-error"></small>   <!-- ★ NEW -->
+            </div>
+
+          </div>
+
+          <div class="form-buttons">
+            <button type="submit" class="btn" id="save-btn">Save Flight</button>   <!-- ★ CHANGED: added id -->
+            <button type="button" class="btn btn-outline" id="cancel-edit" style="display: none;" onclick="resetForm()">Cancel Edit</button>   <!-- ★ NEW: only visible while editing -->
+            <button type="button" class="btn btn-outline" onclick="resetForm()">Clear Form</button>   <!-- ★ CHANGED: was type="reset" -->
+          </div>
+        </form>
+      </section>
+
+      <!-- ========== ALL FLIGHTS TABLE (manage-flights.js fills it) ========== -->   <!-- ★ CHANGED: comment was "empty for now" -->
+      <section class="card">
+        <h2>All Flights</h2>
+
+        <div class="table-wrap">
+          <table>
+            <thead>   <!-- ★ NEW (restored so the rows can go in a body) -->
+              <tr>
+                <th>Flight No.</th>
+                <th>From</th>
+                <th>To</th>
+                <th>Date</th>
+                <th>Departure</th>
+                <th>Arrival</th>
+                <th>Airplane</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>   <!-- ★ NEW -->
+
+            <tbody id="flights-body">   <!-- ★ NEW: the script puts the flight rows here -->
+              <!-- ★ REMOVED: the commented example row (the script now builds the rows, with Edit and Delete buttons) -->
+            </tbody>   <!-- ★ NEW -->
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ★ NEW: JavaScript files (flights-data.js must come first) -->
+  <script src="flights-data.js"></script>
+  <script src="manage-flights.js"></script>
+</body>
+</html>

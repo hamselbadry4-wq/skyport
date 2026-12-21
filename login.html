@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login or Register | Airport Booking System</title>
+
+  <!-- Font (needs internet; the page still works without it) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Shared styles first, then this page's styles -->
+  <link rel="stylesheet" href="auth.css">
+</head>
+
+<body class="auth-page">
+
+  <main class="auth-layout">
+
+    <!-- ===== LEFT SIDE: brand and welcome text ===== -->
+    <section class="auth-intro">
+      <div class="brand">
+        <!-- Simple airplane icon (inline SVG) -->
+        <svg viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true">
+          <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+        </svg>
+        <span>SkyPort Airport</span>
+      </div>
+
+      <h1>Book your next flight with ease</h1>
+      <p>Browse upcoming flights, choose your seat and manage your booking in one place.</p>
+    </section>
+
+    <!-- ===== RIGHT SIDE: login / registration card ===== -->
+    <section class="auth-card">
+
+      <!-- Tab buttons: auth.js switches between the two forms -->
+      <div class="tabs">
+        <button type="button" id="login-tab" class="active">Login</button>
+        <button type="button" id="register-tab">Register</button>
+      </div>
+
+      <!-- ========== LOGIN FORM ========== -->
+      <!-- ★ CHANGED: added novalidate (auth.js shows our own messages instead of the browser's) -->
+      <form id="login-form" class="panel active" novalidate>
+        <h2>Welcome back</h2>
+        <p class="subtitle">Choose your account type and log in.</p>
+
+        <!-- Role choice: decides which portal opens after login -->
+        <div class="role-options">
+          <label>
+            <input type="radio" name="role" id="role-passenger" value="passenger" checked>   <!-- ★ CHANGED: added id, value "customer" -> "passenger" -->
+            Passenger   <!-- ★ CHANGED: text was "Customer" -->
+          </label>
+          <label>
+            <input type="radio" name="role" id="role-manager" value="manager">   <!-- ★ CHANGED: added id -->
+            Manager
+          </label>
+        </div>
+        <small id="role-error" class="field-error"></small>   <!-- ★ NEW -->
+
+        <div class="form-group">
+          <label for="login-email">Email address</label>   <!-- ★ CHANGED: was "Email or username" -->
+          <input type="email" id="login-email" name="email" placeholder="you@example.com" autocomplete="username" required>   <!-- ★ CHANGED: type="email", added name -->
+          <small id="login-email-error" class="field-error"></small>   <!-- ★ NEW -->
+        </div>
+
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" name="password" placeholder="Enter your password" autocomplete="current-password" required>   <!-- ★ CHANGED: added name -->
+          <small id="login-password-error" class="field-error"></small>   <!-- ★ NEW -->
+        </div>
+
+        <button type="submit" class="btn btn-block">Login</button>
+
+        <p class="switch-text">
+          Don't have an account?
+          <button type="button" id="go-register" class="link-btn">Register here</button>
+        </p>
+      </form>
+
+      <!-- ========== REGISTRATION FORM (passengers only) ========== -->
+      <!-- ★ CHANGED: added novalidate -->
+      <form id="register-form" class="panel" novalidate>
+        <h2>Create your account</h2>
+        <p class="subtitle">Passenger registration</p>   <!-- ★ CHANGED: was "Customer registration" -->
+
+        <div class="form-group">
+          <label for="reg-name">Full name</label>
+          <input type="text" id="reg-name" name="name" placeholder="Ahmed Anter" autocomplete="name" required>   <!-- ★ CHANGED: added name -->
+          <small id="reg-name-error" class="field-error"></small>   <!-- ★ NEW -->
+        </div>
+
+        <div class="form-group">
+          <label for="reg-email">Email address</label>
+          <input type="email" id="reg-email" name="email" placeholder="you@example.com" autocomplete="email" required>   <!-- ★ CHANGED: added name -->
+          <small id="reg-email-error" class="field-error"></small>   <!-- ★ NEW -->
+        </div>
+
+        <div class="form-group">
+          <label for="reg-phone">Phone number</label>
+          <input type="tel" id="reg-phone" name="phone" placeholder="+20 100 000 0000" autocomplete="tel" required>   <!-- ★ CHANGED: added name -->
+          <small id="reg-phone-error" class="field-error"></small>   <!-- ★ NEW -->
+        </div>
+
+        <div class="form-group">
+          <label for="reg-password">Password</label>
+          <input type="password" id="reg-password" name="password" placeholder="At least 8 characters, letters and numbers" autocomplete="new-password" required>   <!-- ★ CHANGED: new placeholder, added name, removed minlength="6" -->
+          <small id="reg-password-error" class="field-error"></small>   <!-- ★ NEW -->
+        </div>
+
+        <div class="form-group">
+          <label for="reg-confirm">Confirm password</label>
+          <input type="password" id="reg-confirm" name="confirm" placeholder="Repeat your password" autocomplete="new-password" required>   <!-- ★ CHANGED: added name -->
+          <small id="reg-confirm-error" class="field-error"></small>   <!-- ★ NEW -->
+        </div>
+
+        <!-- Shown by auth.js when something is wrong -->
+        <p id="register-error" class="error-text"></p>
+        <!-- ★ NEW: shown by auth.js after a successful registration -->
+        <p id="register-success" class="success-text"></p>
+
+        <button type="submit" class="btn btn-block">Register</button>
+
+        <p class="switch-text">
+          Already have an account?
+          <button type="button" id="go-login" class="link-btn">Back to login</button>
+        </p>
+      </form>
+
+    </section>
+  </main>
+
+  <script src="auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background-color:#F1F6FC ;
+    display: flex;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.sidebar {
+    width: 250px;
+    min-height: 100vh;
+    background-color: #102F4D;
+    padding: 25px;
+}
+
+.logo h1{
+    color: #F1F6FC;
+    margin-bottom: 40px;
+}
+
+nav{
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+nav a{
+    text-decoration: none;
+    color: white;
+    padding: 12px 15px;
+    border-radius: 8px;
+}
+
+nav a:hover{
+    color: #8ACDFF;
+    background-color: #1D4568;
+}
+
+nav a.active {
+    background-color: #1D4568;
+    color: #8ACDFF;
+}
+
+.search-box {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-top: 25px;
+}
+
+.search-box h3 {
+    color: #102F4D;
+    font-size: 22px;
+    margin-bottom: 25px;
+}
+
+.search-fields {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.search-fields label {
+    display: block;
+    color: #475569;
+    margin-bottom: 8px;
+}
+
+.search-fields input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #DCE6F0;
+    border-radius: 8px;
+}
+
+.search-box button {
+    background-color: #102F4D;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    margin-top: 25px;
+    cursor: pointer;
+}
+
+.search-box button:hover {
+    background-color: #1D4568;
+}
+
+.results-section {
+    margin-top: 35px;
+    width: 100%;
+    overflow-x: auto;
+}
+
+.results-section h3 {
+    color: #102F4D;
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.main-content {
+    flex: 1;
+    padding: 40px;
+}
+
+.welcome {
+    margin-bottom: 30px;
+}
+
+.welcome h2 {
+    color: #102F4D;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    color: #64748B;
+    font-size: 16px;
+}
+
+.flights-table {
+    width: 100%;
+    min-width: 800px;
+    table-layout: fixed;
+    background-color: white;
+    border-collapse: collapse;
+    margin-top: 25px;
+}
+
+.flights-table th {
+    background-color: #102F4D;
+    color: white;
+    padding: 18px 12px;
+    text-align: left;
+}
+
+.flights-table td {
+    padding: 18px 12px;
+    color: #475569;
+    border-bottom: 1px solid #DCE6F0;
+}
+
+.flights-table tr:hover {
+    background-color: #EAF4FC;
+}
+
+#searchMessage {
+    margin-top: 15px;
+    color: #102F4D;
+    font-size: 14px;
+    font-weight: 600;
+}
